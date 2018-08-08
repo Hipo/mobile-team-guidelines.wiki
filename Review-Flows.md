@@ -1,5 +1,3 @@
-# Review Flows
-
 This chapter outlines the code review flows we will honour during our development processes.
 
 ### All Code Shall Be Reviewed
