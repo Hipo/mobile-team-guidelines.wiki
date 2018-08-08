@@ -1,5 +1,3 @@
-# Project Huddle Etiquette
-
 This chapter outlines the various responsibilities of the mobile developer at weekly project huddles. These recommendations are listed below in no particular order.
 
 ### Release Schedules
