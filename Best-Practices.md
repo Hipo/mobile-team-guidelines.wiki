@@ -1,5 +1,3 @@
-# Best Practices
-
 This chapter outlines best practices to use for developing in iOS and Android.
 
 ## iOS
