@@ -1,5 +1,3 @@
-# Weekly Huddle Etiquette
-
 This chapter outlines overall recommendations for our weekly mobile huddles.
 
 ### Huddle Should Be Held Every Week
