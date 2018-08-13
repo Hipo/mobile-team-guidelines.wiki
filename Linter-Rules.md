@@ -1,4 +1,8 @@
-# iOS Linter
+# Linter Rules
+
+This chapter includes the static code analysis rules which we are using in our projects.
+
+## iOS
 
 We use SwiftLint as Linter with its default rules and some configurations.
 
@@ -64,4 +68,18 @@ These rules should be added to project in a "**.swiftlint.yml**" file.
 
 All rules and explanations with examples can be found in: https://github.com/realm/SwiftLint/blob/master/Rules.md 
 
-# Android Linter
+## Android
+
+We combine four tools for static code analysis
+
+For Java,
+  * [Checkstyle](http://checkstyle.sourceforge.net/)
+    * Up to date ruleset for CheckStyle is [here](https://github.com/Hipo/android-base-project/blob/master/config/quality/checkstyle.xml)
+  * [PMD](https://pmd.github.io/)
+    * We are using the default ruleset for now
+
+For Kotlin,
+  * [Detekt](https://arturbosch.github.io/detekt/)
+    * Up to date ruleset for Detekt is [here](https://github.com/Hipo/android-base-project/blob/master/config/quality/detekt-config.yml)
+  * [Ktlint](https://ktlint.github.io/)
+    * We are using the default ruleset for now
