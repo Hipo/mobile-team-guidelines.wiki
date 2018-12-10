@@ -5,6 +5,10 @@ This chapter outlines best practices to use for developing in iOS and Android.
 ### Architectures
 
 ### Development Advices
+* [Authenticated User Implementation](AuthenticatedUserImplementation.md)
+* [Adding states to views](AddingResponsibilitiesToControllers.md)
+* [Adding new responsibilies to existing controllers](AddingStatesToViews.md)
+* [Method signatures in swift](SwiftMethodSignatures.md)
 
 ### Common libraries
 * **Layout**
@@ -31,7 +35,7 @@ This chapter outlines best practices to use for developing in iOS and Android.
 
 ### Issue tracking, development flow
 
-* **Ticket Managment**
+* **Ticket Management**
 
 	We are currently using [Codebase](https://hipo.codebasehq.com/) for issue tracking. At the home page, you can see list of projects that you enrolled. When you join the team, you will be able to see tickets that you should follow.
 	* Projects have weekly sprints that displays tickets for every project member.
