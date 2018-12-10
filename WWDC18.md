@@ -1,4 +1,4 @@
-Key points about sessions in WWDC 2018.
+Some key points for sessions in WWDC 2018.
 
 ## App Store and Distribution
 
