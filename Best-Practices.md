@@ -7,7 +7,7 @@ This chapter outlines best practices to use for developing in iOS and Android.
 ### Development Advices
 * [Authenticated User Implementation](Authenticated-User-Implementation)
 * [Adding states to views](Adding-States-To-Views)
-* [Adding new responsibilies to existing controllers](Adding-Responsibilities-To-Controllers)
+* [Adding new responsibilies to existing controllers](Adding-New-Responsibilities-To-Controllers)
 * [Method signatures in swift](Swift-Method-Signatures.)
 
 ### Common libraries
