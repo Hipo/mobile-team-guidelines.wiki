@@ -29,7 +29,21 @@ Some key points for sessions in WWDC 2018.
 - Sandbox account in settings app.
 - Best practices for processing transactions
 
-[Watch full episode](https://developer.apple.com/videos/play/wwdc2018/704/) 
+[Watch full episode](https://developer.apple.com/videos/play/wwdc2018/704/)
+
+### 224 Core Data Best Practices
+
++ `NSPersistantContainer` is useful to get rid of traditional core data setup boilerplate.
+
++ If `.xcdatamodeld` is moved into a framework, a new `NSPersistantContainer` subclass that is created in the framework can access to `.xcdatamodeld` file. Also, `defaultDirectoryURL()` method of the subclass can be used to specify the location.
+
++ `QueryGenerations` is used to isolate `ManagedObjectContext` to avoid unexpected changes.
+
++ `Persistant History Tracking` is used to filter the changes that effects UI. We can prevent UI from updating if the changes don't affect UI.
+
++ `NSBatchUpdateRequest`, `NSBatchDeleteRequest` can be useful. They have better performance.
+ 
+[Watch full episode](https://developer.apple.com/videos/play/wwdc2018/224/)
 
 ## Developer Tools
 ## Frameworks
