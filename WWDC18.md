@@ -31,6 +31,31 @@ Some key points for sessions in WWDC 2018.
 
 [Watch full episode](https://developer.apple.com/videos/play/wwdc2018/704/)
 
+### 705 Engineering Subscriptions
+- Device and Server Architecture
+  - Receive transaction: StoreKit
+    - Use SKPaymentTransactionObserver for transaction events.
+    - Receipt of user is stored on the device.
+  - Verify transaction
+    - On Device Receipt Validation
+    - Server-to-Server Receipt Validation: Device sends receipt to server. Server verifies from app store.
+  - Update subscription status
+    - Receipt has expires date to check if it is still valid.
+    - Original transaction id can be used to handle renewable subscriptions.
+    - Status Polling: Save latest version of receipt on server, unlock new subscriptions without waiting app.
+    - Server to Server Notification
+- In App Experience
+  - Offer in app purchase before account creation
+  - Use introductory pricing techniques to attract customers
+  - Upgrade/Downgrade subscription options for users. (Handled by StoreKit)
+- Reducing Subscriber Churn
+- Analytics and Reporting
+  - App Store Connect statistics are improved. - user retention, behaviors, comparison options.
+
+[Watch full episode](https://developer.apple.com/videos/play/wwdc2018/705/)
+
+## Developer Tools
+
 ### 224 Core Data Best Practices
 
 + `NSPersistantContainer` is useful to get rid of traditional core data setup boilerplate.
@@ -45,7 +70,43 @@ Some key points for sessions in WWDC 2018.
  
 [Watch full episode](https://developer.apple.com/videos/play/wwdc2018/224/)
 
-## Developer Tools
+### 417 Testing Tips & Tricks
+https://developer.apple.com/videos/play/wwdc2018/417/
+
 ## Frameworks
+
+### 225 A Tour of UICollectionView 
+**Collection View Concepts**
+  - Layout: Where Content Goes
+    - Super power of Collection View. Distinct to collection view.
+    - A separate abstraction
+    - Layout is immutable. Should use invalidation.
+        - UICollectionViewFlowLayout
+            - Subclass of UICollectionViewLayout
+            - Extends UICollectionViewDelegate
+            - Line Based Layout
+  - Data Source: What content is, counts
+  - Delegate: It is optional. Extends UIScrollViewDelegate. View appearance events. Highlighting, selection.
+
+**Creation Custom Layout**
+  - Collection View Content Size → Scrolling content size
+  - Layout attributes for elements → Query by geometry
+  - Layout attributes for item → Query by index path
+  - Prepare: Called for every invalidate layout. Caches collection view layout attributes. Computes collection view content size
+  - Should invalidate layout change: Called for every bounds change → Size, origin. Called during scrolling
+
+**Updates and Animationsp**
+  - Perform batch updates with animation: Animate updates together
+    - While updating data source:
+        - Decompose move into delete and insert updates
+        - Combine all delete and insert updates
+        - Process delete updates first, in descending index path order
+        - Process insert updates last, in ascending index path order
+  - Reload data
+      - No updates required
+      - Resync data source to collection view
+
+[Watch full episode](https://developer.apple.com/videos/play/wwdc2018/225/)
+
 ## Graphics and Games
 ## Media
