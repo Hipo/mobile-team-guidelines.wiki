@@ -10,7 +10,7 @@ Some key points for sessions in WWDC 2018.
   - _.payUpFront_: Pays just one time and receives the entire introductory duration.
   - _.freeTrial_: Pays nothing and receives the entire introductory duration.
 - The introductory pricing eligibility is based on the subscription group not the subscription itself. Subscription groups are meant to offer the same features or content just a different at renewal periods and price points.
-- Naming convention for the product **14-day trial**. 
+- Naming convention for the product _14-day trial_. 
 - Clearly inform customers
   - Duration of trial
   - Cost to unlock full functionality
@@ -27,7 +27,24 @@ Some key points for sessions in WWDC 2018.
   - 6 months -> 30 mins
   - 1 year -> 1 hour
 - Sandbox account in settings app.
-- Best practices for processing transactions
+- **Best practices for processing transactions**
+  - Adding a transaction observer as early as possible: because; (preferably `application(_:didFinishLaunchingWithOptions:)`)
+    - Interrupted buy (leaves app, needs to edit the billing info, crashes)
+    - Subscription renewals
+    - Promoted in-app purchases
+    - In-app purchase promo codes
+  - Finishing transactions
+    - _.purchasing_: Wait for transaction state to change by observing the payment queue.
+    - _.purchased_: Deliver the content to the user, then call `finishTransaction`.
+    - _.failed_: Inspect error and handle as needed, then call `finishTransaction`.
+    - _.restored_: Deliver the content to the user, then call `finishTransaction`.
+    - _.deferred_: Keep observing the payment queue. ('Ask to Buy' feature)
+      - Approved -> _.purchased_
+      - Declined -> _.failed_
+      - Not answered for 24 hours -> Silent Fail
+  - Before finishing any transaction, make sure
+    - Finish downloading hosted content first. (Downloads will cancel and become unavailable.)
+    - Verify the receipt. (Consumables will not appear after finished.)
 
 [Watch full episode](https://developer.apple.com/videos/play/wwdc2018/704/)
 
