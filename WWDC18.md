@@ -88,7 +88,58 @@ Some key points for sessions in WWDC 2018.
 [Watch full episode](https://developer.apple.com/videos/play/wwdc2018/224/)
 
 ### 417 Testing Tips & Tricks
-https://developer.apple.com/videos/play/wwdc2018/417/
+**Testing Network Requests**
+- Pyramid of Test: Unit Tests → Integration Test → End to End System Tests (from bottom to top)
+
+- App: Prepare URL Request - Create URLSession Task - Parse Response - Update View
+    - Separate URL Request from controllers as make request - parse response to write unit tests easily.
+    - URL Protocol Subclasses. MockProtocol for mock responses.
+If test fails, it is hard to find source of the problem for end to end tests. To handle that, Use mock server instead of real server. Provides reliable ui tests.
+
+- Decompose code for testability
+- URLProtocol as a mocking tool
+- Tiered testing strategy
+
+**Working with Notifications**
+
+- Foundation level notifications - NSNotification
+- May have side effects on app to test Notifications:
+  - Observe
+    - Create separate Notification Center
+    - Pass to init and store in a new property
+    - Replace all uses of default notification center with the new property.
+  - Add 
+    - Use a separate Notification Center again
+    - Use XCTNSNotificationCenterExpectation to test
+
+**Mocking with Protocols**
+
+Classes are interact and depend on each other. Some classes may not be created directly. It is hard to test through classes. So mocking with subclasses is risky, protocols should be used.
+
+- Define a protocol representing the external interface
+- Define extension on the external class confirming to protocol
+- Replace usage of external class with the protocol
+- Set the external reference via initializer or a property, using the protocol type
+
+Mocking Delegates with Protocols
+
+- Define delegate protocol with interfaces your code implements
+- Replace subject type with mock protocol defined earlier
+- In mock protocol, rename delegate property
+- In extension on original type, implement mock delegate property and convert
+
+**Test Execution Speed**
+
+Important for productivity. Delay is not necessary with sufficient mocking. Majority of test should be direct.
+
+- Identify delay technique (e.g Timer, Dispatch Queue)
+- Mock this mechanism during tests
+- Invoke delayed action immediately
+
+Use environment vairables or launch arguments.
+
+
+[Watch full episode](https://developer.apple.com/videos/play/wwdc2018/417/) 
 
 ## Frameworks
 
