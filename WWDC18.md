@@ -176,5 +176,17 @@ Use environment vairables or launch arguments.
 
 [Watch full episode](https://developer.apple.com/videos/play/wwdc2018/225/)
 
+### 412 Advanced Debugging with Xcode and LLDB
+
++ Program states can be modified with LLDB expressions; `expression variable_name = value`
++ Auto-continuing breakpoints can be used to inject code live
++ `breakpoint set --one-shot true` command creates a dependent breakpoint
++ `po $arg1`($arg2)... can be used to print function arguments in assembly code.
++ Specific lines of code can be skipped by dragging instruction point or `thread jump --by 1`.
++ Watchpoints are usable, pause when variables are modified. 
++ LLDB can be extended, can add custom methods using scripts. (a pyhton script is used in demo). 
+ 
+[Watch full episode](https://developer.apple.com/videos/play/wwdc2018/412/)
+
 ## Graphics and Games
 ## Media
