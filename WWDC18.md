@@ -188,5 +188,21 @@ Use environment vairables or launch arguments.
  
 [Watch full episode](https://developer.apple.com/videos/play/wwdc2018/412/)
 
+### 403 What's New in Testing
+
++ Code coverage can be enabled / disabled for spefic targets from `edit scheme` > `test` > `code coverage` menu
++ xccovreport, xccovarchive useful commands for testing in terminal.
++ Option to include new tests automatically in `edit scheme` > `test` > 'Options...`
++ Option to make sure tests are indipendent `Randomize execution order` in `edit scheme` > `test` > 'Options...`
++ Parallel Distributed testing, executes unit, ui tests in parallel on as single destination, faster.
++ Parallel Distributed testing seperates tests by classes.
++ Original simulator is not used during Parallel Distributed testing.
++ No Parallel Distributed testing support for macOS UI tests
++ Tip; splitting long running classes into two classes can decrease testing time. 
++ Parallel Distributed testing should be disabled for performance tests.
++ Parallelization may not be a good idea for some tests. 
+ 
+[Watch full episode](https://developer.apple.com/videos/play/wwdc2018/403/)
+
 ## Graphics and Games
 ## Media
