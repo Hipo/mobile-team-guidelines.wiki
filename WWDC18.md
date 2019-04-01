@@ -141,6 +141,82 @@ Use environment vairables or launch arguments.
 
 [Watch full episode](https://developer.apple.com/videos/play/wwdc2018/417/) 
 
+### 209 What's New in Cocoa for macOS
+
+**API Refinements**
+
+- String enumeration to string type
+Old: let image = NSImage(named: [NSImage.Name](http://nsimage.name/)("chameleon"))
+New: let image = NSImage(named: "chameleon")
+- Common Prefixes
+Old: LineJoinStyle.miterLineJoinStyle
+New: LineJoinStyle.miter
+- Formalized Protocols: Some methods moved to protocols from extensions.
+- Direct Instance Variable Access
+Old: self->_frame
+New: self.frame
+- Formal Soft Deprecation
+
+**Dark Mode**
+
+- Appearance Sensitive Colors
+    - Custom Colors in Asset Catalogs
+- Use Template Images
+    - Custom Images in Asset Catalogs
+    - Template Images in Asset Catalogs
+- Accent Colors
+    - New defaults colors
+    - .withSystemEffect method to change colors with user action.
+- Content Tint Colors
+
+**Layer Backing**
+
+- No longer necessary to set .wantsLayer = true
+- NSView draw method instead of CALayer draw method
+- NSView updateLayers method instead of display method of CALayer
+- Font antialiasing refinements: Looks better when zoomed in.
+- User Notification Framework: Same with iOS
+- NSApplication.registerForRemoteNotifications
+- UNUserNotificationCenter.requestAuthorization
+- NSToolbar: 
+- centeredItemIdentifier
+- Auto layout is used when maximum and minimum sizes are not specified.
+- NSGridView: Interface support
+- NSTextView: 
+- Scrollable Text View
+- Rich Document Content Text View: Not considers system mode is dark or light
+- Plain Document Content Text View
+
+[Watch full episode](https://developer.apple.com/videos/play/wwdc2018/209/)
+
+### 412 Advanced Debugging with Xcode and LLDB
+
++ Program states can be modified with LLDB expressions; `expression variable_name = value`
++ Auto-continuing breakpoints can be used to inject code live
++ `breakpoint set --one-shot true` command creates a dependent breakpoint
++ `po $arg1`($arg2)... can be used to print function arguments in assembly code.
++ Specific lines of code can be skipped by dragging instruction point or `thread jump --by 1`.
++ Watchpoints are usable, pause when variables are modified. 
++ LLDB can be extended, can add custom methods using scripts. (a pyhton script is used in demo). 
+ 
+[Watch full episode](https://developer.apple.com/videos/play/wwdc2018/412/)
+
+### 403 What's New in Testing
+
++ Code coverage can be enabled / disabled for spefic targets from `edit scheme` > `test` > `code coverage` menu
++ xccovreport, xccovarchive useful commands for testing in terminal.
++ Option to include new tests automatically in `edit scheme` > `test` > 'Options...`
++ Option to make sure tests are indipendent `Randomize execution order` in `edit scheme` > `test` > 'Options...`
++ Parallel Distributed testing, executes unit, ui tests in parallel on as single destination, faster.
++ Parallel Distributed testing seperates tests by classes.
++ Original simulator is not used during Parallel Distributed testing.
++ No Parallel Distributed testing support for macOS UI tests
++ Tip; splitting long running classes into two classes can decrease testing time. 
++ Parallel Distributed testing should be disabled for performance tests.
++ Parallelization may not be a good idea for some tests. 
+ 
+[Watch full episode](https://developer.apple.com/videos/play/wwdc2018/403/)
+
 ## Frameworks
 
 ### 225 A Tour of UICollectionView 
@@ -176,33 +252,145 @@ Use environment vairables or launch arguments.
 
 [Watch full episode](https://developer.apple.com/videos/play/wwdc2018/225/)
 
-### 412 Advanced Debugging with Xcode and LLDB
+### 221 TextKit Best Practices
 
-+ Program states can be modified with LLDB expressions; `expression variable_name = value`
-+ Auto-continuing breakpoints can be used to inject code live
-+ `breakpoint set --one-shot true` command creates a dependent breakpoint
-+ `po $arg1`($arg2)... can be used to print function arguments in assembly code.
-+ Specific lines of code can be skipped by dragging instruction point or `thread jump --by 1`.
-+ Watchpoints are usable, pause when variables are modified. 
-+ LLDB can be extended, can add custom methods using scripts. (a pyhton script is used in demo). 
- 
-[Watch full episode](https://developer.apple.com/videos/play/wwdc2018/412/)
+- **Customization Approaches:**
+    - Delegation: Powerful
+    - Notifications: Small changes
+    - Subclassing: Too powerful
 
-### 403 What's New in Testing
+**Best Practices**
 
-+ Code coverage can be enabled / disabled for spefic targets from `edit scheme` > `test` > `code coverage` menu
-+ xccovreport, xccovarchive useful commands for testing in terminal.
-+ Option to include new tests automatically in `edit scheme` > `test` > 'Options...`
-+ Option to make sure tests are indipendent `Randomize execution order` in `edit scheme` > `test` > 'Options...`
-+ Parallel Distributed testing, executes unit, ui tests in parallel on as single destination, faster.
-+ Parallel Distributed testing seperates tests by classes.
-+ Original simulator is not used during Parallel Distributed testing.
-+ No Parallel Distributed testing support for macOS UI tests
-+ Tip; splitting long running classes into two classes can decrease testing time. 
-+ Parallel Distributed testing should be disabled for performance tests.
-+ Parallelization may not be a good idea for some tests. 
- 
-[Watch full episode](https://developer.apple.com/videos/play/wwdc2018/403/)
+Avoid mixing plain and attributed text
+Specify attributes on creation
+Avoids “resetting” all or part of string to default attributes
+Consider setting limits on text input
+Validate text field input with: NSFormatter, UITextFieldDelegate
+
+[Watch full episode](https://developer.apple.com/videos/play/wwdc2018/221/)
+
+### 804 The Life of a Button
+
+Most Important Interaction → Request toast - first impression
+
+- Feedback:
+    - Tell: Text explanations, icons
+    - Show: Experience visual, audio, haptic change over time
+
+**Interactive Controls: Before, During, After**
+
+Feedbacks will be applied to these there phases.
+
+- Before: Initial button state
+    - Label: Tell people what is going to be happen
+    - Shape
+    - Where is located in screen
+- During: Interaction
+    - Responsiveness
+    - 3D Touch, pinch etc.
+    - Might animate button when it is interacted - it would be slow interaction
+    - Sound for complete or visual change (highlight).
+- After: After interaction
+    - Feedback after interaction ended. (lifted your feedback)
+    - Loading text, flashing animation on button, other visual indicators.
+
+Try animations, sounds, other experiences while designing an UI element.
+
+[Watch full episode](https://developer.apple.com/videos/play/wwdc2018/804/)
+
+### 235 UIKit: Apps for Every Size and Shape
+
+**Safe Area and Layout Margins**
+
+- Safe Area
+    - .safeAreaInsets property of UIView
+    - .safeAreaLayoutGuide for rect value
+    - Safe area does not grow more than its parent's safe area
+    - .safeAreaInsetsDidChange() method for adapt changes
+- Layout Margins: Padding of a view
+    - .layoutMargins
+    - .directionalLayoutMargins = Takes into account the current language direction.
+    - .layoutMarginsGuide
+    - .layoutMarginsDidChange()
+    - Added safe area and then added layout margins with respect tot he safe area.
+        - .insetsLayoutMarginsFromSafeArea = false to change this setup.
+        - .preservesSuperviewLayoutMargins considers layout margins of superview while setting layout of view.
+        - .viewRespectsSystemMinimumLayoutMargins enables changing system layout margin settings.
+
+**Scroll Views**
+
+- contentInsetAdjustmentBehavior: how the safe area insets are used to modify the content area of the scroll view. default value is automatic.
+    - always: Always take into consideration system insets
+    - automatic: Scrollable axes. Additionally when VC is in Navigation Controller, it will adjust its insets even if it is not scrollable.
+    - never: Never adjust content inset. Effects scroll indicator insets.
+    - scrollableAxes: Adjust the insets only in the scrollable directions
+
+**Building Adaptive Applications**
+
+- If you want to hide status bar in iPhone 10 without considering safe area insets, you should also hide navigation bar. (suggestion)
+- UIView.readableContentGuide: Depends on dynamic type size
+- tableView.CellLayoutMarginsFollowReadableWidth: Readable insets for table view. false by default. Should be changed when there are many multiple line texts.
+- background and selected background views of table view exceeds safe area.
+
+[Watch full episode](https://developer.apple.com/videos/play/wwdc2018/235/)
+
+### 711 Using Grouped Notifications
+
+**Notification Groups**
+
+- Collects sets of different notifications together and group them.
+- Better organized and more efficient.
+- Leading notification: Most recent notification, on the top. Below displayed a summary of notifications.
+- There are slide actions like clear all. Tap to leading for displaying all.
+
+**Custom Grouping**
+
+- To group some notifications together, add same identifier with UNMutableNotificationContent.threadIdentifier.
+- Separate important, actionable notifications from informative updates.
+- Create groups for meaningful, personal communications. Group notifications differently for personal messages and group messages.
+
+**Group Summaries**
+
+- In init of UNNotificationCategory:
+    - Add categorySummaryFormat for updating summary of notification group.
+    - Add hiddenPreviewsBodyPlaceholder for private notifications.
+- UNMutableNotificationContent.summaryArgument AND UNMutableNotificationContent.summaryArgumentCount can be used to customize notification summaries.
+- NSString.localizedUserNotificationString can be used for localizing notification summary and handling one-two-many options.
+- Allowed Notification Formats:
+    - Notifications count: %u more messages
+    - Notifications count and arguments: %u more messages from %@
+- Delegates
+    - **public func didReceive(_ notification: UNNotification)**: Extension receives the leading notification
+    - **func getDeliveredNotifications(completionHandler:([UNNotification]) -> Swift.Void):** Extension can load other notifications
+    - **func removeDeliveredNotifications(withIdentifiers identifiers: [String])**: Remove notifications when read
+
+
+[Watch full episode](https://developer.apple.com/videos/play/wwdc2018/711/)
+
+### 234 What’s New in Safari and WebKit
+
+**Security**
+
+- Use WKWebView: UIWebView deprecated. Works on macOS and iOS.
+- Safari App Extensions for macOS. Legacy Safari Extensions will be blocked.
+- Automatic Strong Passwords: 20 characters long. Contains lower case, upper case, digits and hyphen.
+- Input security code
+- Fields should be marked as username, new password and current password, one time code to use these.
+
+**Performance**
+
+- Videos in Image Elements: MP4 with H.264 encoding. Faster, less battery, better performance. MP4s as CSS background images.
+- Passive Event Listeners: Provides better usage and scroll for pages. No interruptions by other actions, always allow scrolling.
+
+**Rich experience**
+
+- Drag & Drop: Directory upload. Read and write support for MIME types (HTML, plaintext, and URLs). Better user interactions. Example: Drag and drop a shopping item image to basket add to card.
+- Support for Apple Pay using Payment Request API
+- Service Worker API provides better offline experience
+- Fullscreen API on iPad: Better experience on video playing.
+- watchOS: Opens websites.
+
+[Watch full episode](https://developer.apple.com/videos/play/wwdc2018/234/)
 
 ## Graphics and Games
 ## Media
