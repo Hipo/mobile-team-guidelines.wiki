@@ -393,4 +393,43 @@ Try animations, sounds, other experiences while designing an UI element.
 [Watch full episode](https://developer.apple.com/videos/play/wwdc2018/234/)
 
 ## Graphics and Games
+
+### Prototyping for AR
+
++ Physical prototyping can be beneficial for testing AR experiences, saving time and money.
++ In the talk various cases visualized and handled thanks to iOS's camera app and keynote app, avoiding any development effort.
+
+[Watch full episode](https://developer.apple.com/videos/play/wwdc2018/234/)
+
 ## Media
+
+### 716 Object Tracking in Vision
+
++ VNImageRequestHandler, perform multiple requests on the same image
++ VNSequenceRequestHandler, process request(s) on a sequence of images
++ Request pipelines, explicit and implicit.
++ Why tracking and not detection?
+   + No specific detectors for all objects
+   + Trackers are faster
+   + Trackers are smoother, not as jittery
++ Two tracking algorithm `trackingLevel = .fast || .accurate`
++ Tracking quality `confidence` property
++ Limitation: 16 trackers at a time
++ To release a tracker lastFrame = true
+ 
+[Watch full episode](https://developer.apple.com/videos/play/wwdc2018/716/)
+
+### 717 Vision with Core ML
+
+#### Custom Image Classification
++ Highly imbalanced datasets are hard to train
++ Augmentation adds some robustness but doesn't replace variety
++ Perform classification calculations only when needed
++ Check if device is held still (VNTranslationalImageRegistrationRequest)
++ Why better to use vision with CoreML?
+   + Vision does all the scaling and color conversion for us.
+#### Object Recognition
++ `VNRecognizedObjectObservation` to recognize objects.
++ Tracking is faster and smoother than re-detection.
+
+[Watch full episode](https://developer.apple.com/videos/play/wwdc2018/717/)
