@@ -12,3 +12,4 @@ This repository is a collection of various guideline documents that outline how 
 * [[Swift Style Guide|Swift-Style-Guide]]
 * [[Weekly Huddle Etiquette|Weekly-Huddle-Etiquette]]
 * [[WWDC18|WWDC18]]
+* [[WWDC19|WWDC19]]
