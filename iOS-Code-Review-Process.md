@@ -51,5 +51,4 @@ iOS team has a channel named **ios-pr-reviews** on Slack. It is an informatory c
 In order to subscribe opened/merged notifications, just enter the below commands on Slack:
 
 **/github subscribe {repo}**
-
 **/github unsubscribe {repo} issues commits statuses deployments public releases**
