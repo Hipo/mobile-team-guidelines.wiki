@@ -11,7 +11,7 @@ The rules written in this section are restrictive. Every team member should resp
 - The reviewer doesn't need to address the same issue everywhere he/she sees it. He/She can write the feedback pointing one of the many issues, and it is the responsibility of the owner to fix it everywhere in PR.
 - The owner marks the comment by 'Resolve Conversation' if he/she has fixed it, if he/she won't fix it, he/she should write an explanation so that the reviewer won't think that his/her review is worthless.
 - Every team member is responsible to review PR. However, if it is approved by someone, then others can pass it, but it is beneficial to you to review the code of your co-workers, learn from them.
-- If more than one developer are working on the same project, then PR(s) must be approved by other developers.
+- If more than one developer are working on the same project, then PR(s) must be approved by the co-workers in the project.
 - PR has to be approved by one reviewer at least. However, if PR contains the critical changes, which requires an immediate test release, and no one is available for a quick-check, then PR can be merged without an approval. It is the responsibility of the owner to write a comment about the reason, and inform the reviewers so that the review can be made later.
 - The owner is allowed to merge PR after it is approved. However, if a review finishes and requests changes after PR is approved, then it is owner's responsibility for what to do with the requests. He/She should decide the necessary action:
     - It can be fixed immediately.
