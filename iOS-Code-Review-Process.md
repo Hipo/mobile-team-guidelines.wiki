@@ -29,8 +29,8 @@ The suggestions written in this section are highly recommended. It will help tea
 - The owner should think of how he/she will arrange his/her PRs and divide the task into small and reasonable parts.
 - The owner should first review his/her code before sending PR.
 - The reviewer shouldn't spend too much time understand what PR does. If it is too complicated or hard to follow, both parties should discuss issues on face to face or via Zoom. The result of the discussion must be added to PR as a comment so that it could help other reviewers to clear their similar questions and keep the review time short.
-- Writing explanatory comments about your approach either directly in the project or in PR would be helpful the reviewers.
-- Adding visuals such as screenshots, gifs, or screen recordings into PR would be helpful the reviewers to understand how it works actually.
+- Writing explanatory comments about your approach either directly in the project or in PR would be helpful to the reviewers.
+- Adding visuals such as screenshots, gifs, or screen recordings into PR would be helpful to the reviewers to understand how it works actually.
 - Instead of writing "Let's do it in this way", the reviewer should add comments that encourage more discussions.
 - PR doesn't have to be perfect or cover all comments/issues to be merged. Perfectionism might expand the review time and damp the owner's enthusiasm. So it is enough to be merged, then it should be merged.
   Regarding the matter above, it is expected to request changes in the first round of PR review process. However, it shouldn't expanded second or more rounds unless there is something critical to be fixed. The minor changes shouldn't block PR to be merged. Those should absolutely be pointed out by the reviewers but they let the owner merge PR and fix minor issues later.
