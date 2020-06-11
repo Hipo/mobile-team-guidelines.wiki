@@ -8,7 +8,7 @@ The rules written in this section are restrictive. Every team member should resp
 - When PR is opened, the owner should set his/her co-workers in the same project as reviewers, and others as assignees.
 - The reviewer doesn't request changes for the issues which aren't in the scope of PR. However, they can be pointed so that the owner might refactor/fix them later.
 - A request change/comment which doesn't include any explanation can be ignored by the owner. Links to the team documents, articles, Github or Stackoverflow are considered as an explanation.
-- If the reviewer doesn't need to address the same issue everywhere he/she sees it. He/She can write the feedback pointing one of the many issues, and it is the responsibility of the owner to fix it everywhere in PR.
+- The reviewer doesn't need to address the same issue everywhere he/she sees it. He/She can write the feedback pointing one of the many issues, and it is the responsibility of the owner to fix it everywhere in PR.
 - The owner marks the comment by 'Resolve Conversation' if he/she has fixed it, if he/she won't fix it, he/she should write his/her explanation so that the reviewer won't think that his/her review is worthless.
 - Every team member is responsible to review PR. However, if it is approved by someone, then others can pass it, but it is beneficial to you to review the code of your co-workers, learn from them.
 - If more than one developer are working on the same project, then PR(s) must be approved by other developers.
